@@ -1,0 +1,34 @@
+{
+  "regions": [
+    "NORTH",
+    "SOUTH"
+  ],
+  "sources": [
+    {
+      "filename": "north-orders.xlsx",
+      "sheet": "Orders",
+      "header_row": 5,
+      "columns": {
+        "order_id": "Order ID",
+        "region": "Region",
+        "sku": "SKU",
+        "quantity": "Qty",
+        "unit_cost_cents": "Unit cost (cents)",
+        "order_date": "Order date"
+      }
+    },
+    {
+      "filename": "south-orders.xlsx",
+      "sheet": "Orders",
+      "header_row": 5,
+      "columns": {
+        "order_id": "Sales Ref",
+        "region": "Territory",
+        "sku": "Item",
+        "quantity": "Units",
+        "unit_cost_cents": "Unit price cents",
+        "order_date": "Date"
+      }
+    }
+  ]
+}

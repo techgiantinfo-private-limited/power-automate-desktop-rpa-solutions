@@ -1,0 +1,133 @@
+{
+  "accepted_rows": [
+    {
+      "extended_cost_cents": 3600,
+      "order_date": "2027-01-04",
+      "order_id": "O-101",
+      "quantity": 3,
+      "region": "NORTH",
+      "sku": "SKU-A",
+      "unit_cost_cents": 1200
+    },
+    {
+      "extended_cost_cents": 1600,
+      "order_date": "2027-01-04",
+      "order_id": "O-102",
+      "quantity": 2,
+      "region": "NORTH",
+      "sku": "SKU-B",
+      "unit_cost_cents": 800
+    },
+    {
+      "extended_cost_cents": 1200,
+      "order_date": "2027-01-04",
+      "order_id": "O-103",
+      "quantity": 1,
+      "region": "NORTH",
+      "sku": "SKU-A",
+      "unit_cost_cents": 1200
+    },
+    {
+      "extended_cost_cents": 4800,
+      "order_date": "2027-01-04",
+      "order_id": "O-201",
+      "quantity": 4,
+      "region": "SOUTH",
+      "sku": "SKU-A",
+      "unit_cost_cents": 1200
+    },
+    {
+      "extended_cost_cents": 0,
+      "order_date": "2027-01-04",
+      "order_id": "O-202",
+      "quantity": 2,
+      "region": "SOUTH",
+      "sku": "SKU-C",
+      "unit_cost_cents": 0
+    }
+  ],
+  "audit": [
+    {
+      "code": "VALIDATED",
+      "order_id": "O-101",
+      "row": 6,
+      "source": "north-orders.xlsx",
+      "status": "accepted"
+    },
+    {
+      "code": "VALIDATED",
+      "order_id": "O-102",
+      "row": 7,
+      "source": "north-orders.xlsx",
+      "status": "accepted"
+    },
+    {
+      "code": "VALIDATED",
+      "order_id": "O-103",
+      "row": 8,
+      "source": "north-orders.xlsx",
+      "status": "accepted"
+    },
+    {
+      "code": "INVALID_QUANTITY",
+      "order_id": "O-104",
+      "row": 9,
+      "source": "north-orders.xlsx",
+      "status": "review"
+    },
+    {
+      "code": "ID_CONFLICT",
+      "order_id": "O-105",
+      "row": 10,
+      "source": "north-orders.xlsx",
+      "status": "review"
+    },
+    {
+      "code": "EXACT_DUPLICATE",
+      "order_id": "O-101",
+      "row": 6,
+      "source": "south-orders.xlsx",
+      "status": "ignored"
+    },
+    {
+      "code": "VALIDATED",
+      "order_id": "O-201",
+      "row": 7,
+      "source": "south-orders.xlsx",
+      "status": "accepted"
+    },
+    {
+      "code": "VALIDATED",
+      "order_id": "O-202",
+      "row": 8,
+      "source": "south-orders.xlsx",
+      "status": "accepted"
+    },
+    {
+      "code": "ID_CONFLICT",
+      "order_id": "O-105",
+      "row": 9,
+      "source": "south-orders.xlsx",
+      "status": "review"
+    },
+    {
+      "code": "INVALID_QUANTITY",
+      "order_id": "O-203",
+      "row": 10,
+      "source": "south-orders.xlsx",
+      "status": "review"
+    },
+    {
+      "code": "INVALID_DATE",
+      "order_id": "O-204",
+      "row": 11,
+      "source": "south-orders.xlsx",
+      "status": "review"
+    }
+  ],
+  "totals": {
+    "extended_cost_cents": 11200,
+    "orders": 5,
+    "quantity": 12
+  }
+}

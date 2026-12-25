@@ -1,0 +1,7 @@
+{
+  "regions": [
+    "NORTH",
+    "SOUTH"
+  ],
+  "max_attempts": 3
+}

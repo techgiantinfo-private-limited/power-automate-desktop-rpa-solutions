@@ -1,0 +1,20 @@
+digraph G {
+graph [rankdir=TB, bgcolor="#F7FAFD", pad="0.38", nodesep="0.47", ranksep="0.46", fontname="DejaVu Sans", labelloc=t, labeljust=c, fontsize=23, fontcolor="#102C46", label="Automated Desktop Business Reporting"];
+node [shape=box, style="rounded,filled", fontsize=12, fontname="DejaVu Sans", fontcolor="#183950", margin="0.20,0.14", penwidth=1.5];
+edge [color="#527B96", fontcolor="#435D72", fontname="DejaVu Sans", fontsize=10, arrowsize=0.8, penwidth=1.35];
+a [label="Operations CSV export", fillcolor="#EAF1FC", color="#426BA8"];
+b [label="Validate schema, IDs, date, status and duration", fillcolor="#EAF6FA", color="#287BA1"];
+c [label="Select report date after deduplication", fillcolor="#FFF4E4", color="#C67E24"];
+d [label="Aggregate by team and overall", fillcolor="#EAF6FA", color="#287BA1"];
+e [label="Reconcile counts and complete-only duration", fillcolor="#FFF4E4", color="#C67E24"];
+f [label="Excel / HTML report and validated data", fillcolor="#E7F7EE", color="#28885B"];
+g [label="Exclusion and exception audit", fillcolor="#FDF0EF", color="#B95750"];
+a -> b;
+b -> c [label="Valid"];
+b -> g [label="Invalid / duplicate / conflict"];
+c -> d [label="In period"];
+c -> g [label="Other date"];
+d -> e;
+e -> f [label="Confirmed"];
+e -> g [label="Mismatch"];
+}

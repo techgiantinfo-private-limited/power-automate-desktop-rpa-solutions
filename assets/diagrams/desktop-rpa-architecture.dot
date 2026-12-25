@@ -1,0 +1,25 @@
+digraph G {
+graph [rankdir=TB, bgcolor="#F7FAFD", pad="0.38", nodesep="0.47", ranksep="0.46", fontname="DejaVu Sans", labelloc=t, labeljust=c, fontsize=23, fontcolor="#102C46", label="Enterprise Desktop Automation | Proposed Architecture"];
+node [shape=box, style="rounded,filled", fontsize=12, fontname="DejaVu Sans", fontcolor="#183950", margin="0.20,0.14", penwidth=1.5];
+edge [color="#527B96", fontcolor="#435D72", fontname="DejaVu Sans", fontsize=10, arrowsize=0.8, penwidth=1.35];
+in [label="Business inputs\nCustomer records / Excel / CSV", fillcolor="#EAF1FC", color="#426BA8"];
+prep [label="Power Automate Desktop\nRead, normalize and validate", fillcolor="#EAF6FA", color="#287BA1"];
+check [label="Validation & duplicate control", fillcolor="#FFF4E4", color="#C67E24"];
+legacy [label="Legacy application\nLookup and guarded entry", fillcolor="#EAF6FA", color="#287BA1"];
+excel [label="Excel consolidation\nMap regional workbooks", fillcolor="#EAF6FA", color="#287BA1"];
+report [label="Operations reporting\nFilter and aggregate", fillcolor="#EAF6FA", color="#287BA1"];
+verify [label="Verified output / reconciliation", fillcolor="#FFF4E4", color="#C67E24"];
+out [label="Business outputs\nRegister, workbook, daily report", fillcolor="#E7F7EE", color="#28885B"];
+review [label="Manual review\nSanitized exception log", fillcolor="#FDF0EF", color="#B95750"];
+in -> prep;
+prep -> check;
+check -> legacy [label="Valid"];
+check -> excel [label="Valid"];
+check -> report [label="Valid"];
+check -> review [label="Rejected"];
+legacy -> verify;
+excel -> verify;
+report -> verify;
+verify -> out [label="Confirmed"];
+verify -> review [label="Uncertain / failed"];
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Excel Data Consolidation & Validation",
+  "specification_version": "1.0",
+  "format": "Manually authored design reference; not importable PAD flow",
+  "status": "proposed; native execution not verified",
+  "execution_mode": "desktop flow; attended sandbox first, unattended subject to separate approval and validation",
+  "reference_configuration": "reference-config.json",
+  "business_rules": [
+    "Only configured source filenames, worksheets and header rows are expected. Both source worksheets are named Orders; required headers are on row 5 and differ by workbook.",
+    "Map Order ID / Sales Ref to order_id, Region / Territory to region, SKU / Item to sku, Qty / Units to quantity, Unit cost (cents) / Unit price cents to unit_cost_cents, and Order date / Date to order_date.",
+    "Validate supported IDs, regions and SKUs. Require positive integer quantity, nonnegative integer cents and ISO calendar date text. Source formula cells in required fields are rejected.",
+    "Normalize rows, deduplicate identical orders across both workbooks and quarantine conflicts or invalid shared keys. Preserve workbook name and row number in audit records.",
+    "Calculate extended cost as quantity times unit cost in integer cents. Control totals include accepted order count, total quantity and total extended cost."
+  ],
+  "steps": [
+    {
+      "id": "init",
+      "intent": "Locate configured XLSX sources",
+      "proposed_action_family": "Folder / file actions"
+    },
+    {
+      "id": "read",
+      "intent": "Read mapped header and data ranges",
+      "proposed_action_family": "Excel actions"
+    },
+    {
+      "id": "validate",
+      "intent": "Normalize and verify data types",
+      "proposed_action_family": "Data table / condition"
+    },
+    {
+      "id": "dedupe",
+      "intent": "Classify duplicates and conflicting keys",
+      "proposed_action_family": "Data table / subflow"
+    },
+    {
+      "id": "total",
+      "intent": "Compute accepted costs and reconcile",
+      "proposed_action_family": "Variables / Excel formulas"
+    },
+    {
+      "id": "publish",
+      "intent": "Write new workbook and exception audit",
+      "proposed_action_family": "Excel / file actions"
+    }
+  ],
+  "exception_policy": {
+    "business_error": "review affected key or block invalid source; no silent acceptance",
+    "system_error": "stop or retry only proven safe operations",
+    "uncertain_write": "reconcile by stable identifier, otherwise manual review; no blind replay"
+  },
+  "audit": "Record source row or key, reason code, outcome and run context with appropriate access restrictions."
+}

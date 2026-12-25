@@ -1,0 +1,103 @@
+{
+  "results": [
+    {
+      "attempts": 1,
+      "code": "CONFIRMED_WRITE",
+      "customer_id": "C-001",
+      "row": 1,
+      "status": "created_simulated"
+    },
+    {
+      "attempts": 0,
+      "code": "EXACT_DUPLICATE",
+      "customer_id": "C-001",
+      "row": 2,
+      "status": "ignored"
+    },
+    {
+      "attempts": 2,
+      "code": "CONFIRMED_WRITE",
+      "customer_id": "C-002",
+      "row": 3,
+      "status": "created_simulated"
+    },
+    {
+      "attempts": 1,
+      "code": "CONFIRMED_AFTER_TIMEOUT",
+      "customer_id": "C-003",
+      "row": 4,
+      "status": "reconciled"
+    },
+    {
+      "attempts": 1,
+      "code": "SAVE_STATUS_UNKNOWN",
+      "customer_id": "C-004",
+      "row": 5,
+      "status": "review"
+    },
+    {
+      "attempts": 3,
+      "code": "RETRY_EXHAUSTED",
+      "customer_id": "C-005",
+      "row": 6,
+      "status": "review"
+    },
+    {
+      "attempts": 1,
+      "code": "SELECTOR_ERROR",
+      "customer_id": "C-006",
+      "row": 7,
+      "status": "review"
+    },
+    {
+      "attempts": 0,
+      "code": "UNKNOWN_REGION",
+      "customer_id": "C-007",
+      "row": 8,
+      "status": "review"
+    },
+    {
+      "attempts": 0,
+      "code": "EXISTING_MATCH",
+      "customer_id": "C-EX",
+      "row": 9,
+      "status": "reconciled"
+    },
+    {
+      "attempts": 0,
+      "code": "ID_CONFLICT",
+      "customer_id": "C-008",
+      "row": 10,
+      "status": "review"
+    },
+    {
+      "attempts": 0,
+      "code": "ID_CONFLICT",
+      "customer_id": "C-008",
+      "row": 11,
+      "status": "review"
+    }
+  ],
+  "target_register": {
+    "C-001": {
+      "customer_name": "Example Customer C-001",
+      "email": "c-001@example.com",
+      "region": "NORTH"
+    },
+    "C-002": {
+      "customer_name": "Example Customer C-002",
+      "email": "c-002@example.com",
+      "region": "NORTH"
+    },
+    "C-003": {
+      "customer_name": "Example Customer C-003",
+      "email": "c-003@example.com",
+      "region": "NORTH"
+    },
+    "C-EX": {
+      "customer_name": "Example Customer C-EX",
+      "email": "c-ex@example.com",
+      "region": "NORTH"
+    }
+  }
+}

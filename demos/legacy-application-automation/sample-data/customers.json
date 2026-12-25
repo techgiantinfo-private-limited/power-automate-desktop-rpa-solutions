@@ -1,0 +1,117 @@
+{
+  "existing_records": [
+    {
+      "customer_id": "C-EX",
+      "customer_name": "Example Customer C-EX",
+      "email": "c-ex@example.com",
+      "region": "NORTH"
+    }
+  ],
+  "customers": [
+    {
+      "customer_id": "C-001",
+      "customer_name": "Example Customer C-001",
+      "email": "c-001@example.com",
+      "region": "NORTH",
+      "script": [
+        "success"
+      ]
+    },
+    {
+      "customer_id": "C-001",
+      "customer_name": "Example Customer C-001",
+      "email": "c-001@example.com",
+      "region": "NORTH",
+      "script": [
+        "success"
+      ]
+    },
+    {
+      "customer_id": "C-002",
+      "customer_name": "Example Customer C-002",
+      "email": "c-002@example.com",
+      "region": "NORTH",
+      "script": [
+        "prewrite_timeout",
+        "success"
+      ]
+    },
+    {
+      "customer_id": "C-003",
+      "customer_name": "Example Customer C-003",
+      "email": "c-003@example.com",
+      "region": "NORTH",
+      "script": [
+        "saved_timeout"
+      ]
+    },
+    {
+      "customer_id": "C-004",
+      "customer_name": "Example Customer C-004",
+      "email": "c-004@example.com",
+      "region": "NORTH",
+      "script": [
+        "uncertain_save",
+        "success"
+      ]
+    },
+    {
+      "customer_id": "C-005",
+      "customer_name": "Example Customer C-005",
+      "email": "c-005@example.com",
+      "region": "NORTH",
+      "script": [
+        "prewrite_timeout",
+        "prewrite_timeout",
+        "prewrite_timeout",
+        "success"
+      ]
+    },
+    {
+      "customer_id": "C-006",
+      "customer_name": "Example Customer C-006",
+      "email": "c-006@example.com",
+      "region": "NORTH",
+      "script": [
+        "selector_error",
+        "success"
+      ]
+    },
+    {
+      "customer_id": "C-007",
+      "customer_name": "Example Customer C-007",
+      "email": "c-007@example.com",
+      "region": "UNKNOWN",
+      "script": [
+        "success"
+      ]
+    },
+    {
+      "customer_id": "C-EX",
+      "customer_name": "Example Customer C-EX",
+      "email": "c-ex@example.com",
+      "region": "NORTH",
+      "script": [
+        "success"
+      ]
+    },
+    {
+      "customer_id": "C-008",
+      "customer_name": "Example Customer C-008",
+      "email": "c-008@example.com",
+      "region": "NORTH",
+      "script": [
+        "success"
+      ]
+    },
+    {
+      "customer_id": "C-008",
+      "customer_name": "Different name",
+      "email": "c-008@example.com",
+      "region": "NORTH",
+      "script": [
+        "success"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Automated Desktop Business Reporting",
+  "specification_version": "1.0",
+  "format": "Manually authored design reference; not importable PAD flow",
+  "status": "proposed; native execution not verified",
+  "execution_mode": "desktop flow; attended sandbox first, unattended subject to separate approval and validation",
+  "reference_configuration": "reference-config.json",
+  "business_rules": [
+    "Validate required CSV schema, stable job ID, allowed team, status (COMPLETE, PENDING, FAILED), ISO date and integer duration in the range 0–1440 minutes.",
+    "Group IDs and flag conflicts across the full batch before filtering configured business date. Identical duplicates are ignored; invalid shared keys and conflicting groups require review.",
+    "Keep only accepted jobs matching the configured report date. Audit excluded dates separately.",
+    "Each accepted job contributes once to exactly one status. Average duration is calculated for COMPLETE jobs only, not pending or failed jobs; no completed jobs yields null in JSON and n.a. in workbook.",
+    "Calculate team totals and overall totals from the accepted details. Reconcile status counts and complete minutes, and use escaped data in HTML output."
+  ],
+  "steps": [
+    {
+      "id": "ingest",
+      "intent": "Read verified operational export",
+      "proposed_action_family": "Desktop UI / CSV actions"
+    },
+    {
+      "id": "validate",
+      "intent": "Validate CSV rows and canonical job keys",
+      "proposed_action_family": "Data table / conditions"
+    },
+    {
+      "id": "select",
+      "intent": "Resolve duplicates and filter configured date",
+      "proposed_action_family": "Data table / subflow"
+    },
+    {
+      "id": "aggregate",
+      "intent": "Summarize by team and overall",
+      "proposed_action_family": "Variables / data table"
+    },
+    {
+      "id": "output",
+      "intent": "Prepare Excel and escaped HTML report",
+      "proposed_action_family": "Excel / file actions"
+    },
+    {
+      "id": "verify",
+      "intent": "Check reconciliation and record audit",
+      "proposed_action_family": "Conditions / file actions"
+    }
+  ],
+  "exception_policy": {
+    "business_error": "review affected key or block invalid source; no silent acceptance",
+    "system_error": "stop or retry only proven safe operations",
+    "uncertain_write": "reconcile by stable identifier, otherwise manual review; no blind replay"
+  },
+  "audit": "Record source row or key, reason code, outcome and run context with appropriate access restrictions."
+}

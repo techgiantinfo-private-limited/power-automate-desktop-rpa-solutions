@@ -1,0 +1,20 @@
+digraph G {
+graph [rankdir=TB, bgcolor="#F7FAFD", pad="0.38", nodesep="0.47", ranksep="0.46", fontname="DejaVu Sans", labelloc=t, labeljust=c, fontsize=23, fontcolor="#102C46", label="Excel Data Consolidation & Validation"];
+node [shape=box, style="rounded,filled", fontsize=12, fontname="DejaVu Sans", fontcolor="#183950", margin="0.20,0.14", penwidth=1.5];
+edge [color="#527B96", fontcolor="#435D72", fontname="DejaVu Sans", fontsize=10, arrowsize=0.8, penwidth=1.35];
+a [label="Regional Excel workbooks\nDifferent column labels", fillcolor="#EAF1FC", color="#426BA8"];
+b [label="Header mapping & typed normalization", fillcolor="#EAF6FA", color="#287BA1"];
+c [label="Validate row data and group order IDs", fillcolor="#FFF4E4", color="#C67E24"];
+d [label="Merge accepted unique orders", fillcolor="#EAF6FA", color="#287BA1"];
+e [label="Calculate line cost & control totals", fillcolor="#EAF6FA", color="#287BA1"];
+f [label="Consolidated workbook / CSV", fillcolor="#E7F7EE", color="#28885B"];
+g [label="Exception audit by workbook + row", fillcolor="#FDF0EF", color="#B95750"];
+a -> b;
+b -> c;
+b -> g [label="Invalid schema"];
+c -> d [label="Valid / unique"];
+c -> g [label="Invalid / conflicting"];
+d -> e;
+e -> f;
+e -> g [label="Control mismatch"];
+}

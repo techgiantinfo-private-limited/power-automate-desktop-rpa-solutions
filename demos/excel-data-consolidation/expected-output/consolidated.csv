@@ -1,0 +1,6 @@
+order_id,region,sku,quantity,unit_cost_cents,order_date,extended_cost_cents
+O-101,NORTH,SKU-A,3,1200,2027-01-04,3600
+O-102,NORTH,SKU-B,2,800,2027-01-04,1600
+O-103,NORTH,SKU-A,1,1200,2027-01-04,1200
+O-201,SOUTH,SKU-A,4,1200,2027-01-04,4800
+O-202,SOUTH,SKU-C,2,0,2027-01-04,0

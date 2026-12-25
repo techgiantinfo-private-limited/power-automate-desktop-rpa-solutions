@@ -1,0 +1,53 @@
+{
+  "title": "Legacy Application & Customer Data Automation",
+  "specification_version": "1.0",
+  "format": "Manually authored design reference; not importable PAD flow",
+  "status": "proposed; native execution not verified",
+  "execution_mode": "desktop flow; attended sandbox first, unattended subject to separate approval and validation",
+  "reference_configuration": "reference-config.json",
+  "business_rules": [
+    "Customer ID is the stable lookup key. Normalize supported IDs and fields; validate name, email and permitted region.",
+    "Group records by ID before processing. Identical duplicates are ignored; conflicting payloads are blocked. Invalid rows sharing a key quarantine that key.",
+    "An existing target record is reconciled only if its fields match; a mismatch requires review.",
+    "Retry at most three times only for a confirmed pre-write timeout. Selector errors and unknown save results are not blindly retried.",
+    "After a simulated saved timeout, compare the scripted target state with the intended record before reconciling. For an unknown save, stop and route for review."
+  ],
+  "steps": [
+    {
+      "id": "init",
+      "intent": "Read synthetic customer batch and rules",
+      "proposed_action_family": "File / JSON actions"
+    },
+    {
+      "id": "validate",
+      "intent": "Normalize and classify duplicate groups",
+      "proposed_action_family": "Data table / condition / subflow"
+    },
+    {
+      "id": "lookup",
+      "intent": "Find stable customer ID and compare fields",
+      "proposed_action_family": "UI automation"
+    },
+    {
+      "id": "entry",
+      "intent": "Populate validated fields and save if safe",
+      "proposed_action_family": "UI automation"
+    },
+    {
+      "id": "reconcile",
+      "intent": "Verify target readback; stop for unknown result",
+      "proposed_action_family": "UI automation / condition"
+    },
+    {
+      "id": "audit",
+      "intent": "Write sanitized outcome and exception state",
+      "proposed_action_family": "File / data table"
+    }
+  ],
+  "exception_policy": {
+    "business_error": "review affected key or block invalid source; no silent acceptance",
+    "system_error": "stop or retry only proven safe operations",
+    "uncertain_write": "reconcile by stable identifier, otherwise manual review; no blind replay"
+  },
+  "audit": "Record source row or key, reason code, outcome and run context with appropriate access restrictions."
+}

@@ -1,0 +1,149 @@
+{
+  "audit": [
+    {
+      "code": "VALIDATED",
+      "job_id": "J-01",
+      "row": 2,
+      "status": "accepted"
+    },
+    {
+      "code": "VALIDATED",
+      "job_id": "J-02",
+      "row": 3,
+      "status": "accepted"
+    },
+    {
+      "code": "VALIDATED",
+      "job_id": "J-03",
+      "row": 4,
+      "status": "accepted"
+    },
+    {
+      "code": "VALIDATED",
+      "job_id": "J-04",
+      "row": 5,
+      "status": "accepted"
+    },
+    {
+      "code": "VALIDATED",
+      "job_id": "J-05",
+      "row": 6,
+      "status": "accepted"
+    },
+    {
+      "code": "OTHER_DATE",
+      "job_id": "J-06",
+      "row": 7,
+      "status": "excluded"
+    },
+    {
+      "code": "EXACT_DUPLICATE",
+      "job_id": "J-01",
+      "row": 8,
+      "status": "ignored"
+    },
+    {
+      "code": "VALIDATED",
+      "job_id": "J-07",
+      "row": 9,
+      "status": "accepted"
+    },
+    {
+      "code": "INVALID_DURATION",
+      "job_id": "J-08",
+      "row": 10,
+      "status": "review"
+    },
+    {
+      "code": "ID_CONFLICT",
+      "job_id": "J-09",
+      "row": 11,
+      "status": "review"
+    },
+    {
+      "code": "ID_CONFLICT",
+      "job_id": "J-09",
+      "row": 12,
+      "status": "review"
+    }
+  ],
+  "by_team": {
+    "FINANCE": {
+      "avg_complete_minutes": null,
+      "complete": 0,
+      "complete_minutes": 0,
+      "failed": 0,
+      "jobs": 1,
+      "pending": 1
+    },
+    "OPERATIONS": {
+      "avg_complete_minutes": 60.0,
+      "complete": 1,
+      "complete_minutes": 60,
+      "failed": 1,
+      "jobs": 2,
+      "pending": 0
+    },
+    "SUPPORT": {
+      "avg_complete_minutes": 30.0,
+      "complete": 2,
+      "complete_minutes": 60,
+      "failed": 0,
+      "jobs": 3,
+      "pending": 1
+    }
+  },
+  "details": [
+    {
+      "duration_minutes": 20,
+      "job_id": "J-01",
+      "report_date": "2027-01-04",
+      "status": "COMPLETE",
+      "team": "SUPPORT"
+    },
+    {
+      "duration_minutes": 40,
+      "job_id": "J-02",
+      "report_date": "2027-01-04",
+      "status": "COMPLETE",
+      "team": "SUPPORT"
+    },
+    {
+      "duration_minutes": 0,
+      "job_id": "J-03",
+      "report_date": "2027-01-04",
+      "status": "PENDING",
+      "team": "SUPPORT"
+    },
+    {
+      "duration_minutes": 60,
+      "job_id": "J-04",
+      "report_date": "2027-01-04",
+      "status": "COMPLETE",
+      "team": "OPERATIONS"
+    },
+    {
+      "duration_minutes": 15,
+      "job_id": "J-05",
+      "report_date": "2027-01-04",
+      "status": "FAILED",
+      "team": "OPERATIONS"
+    },
+    {
+      "duration_minutes": 0,
+      "job_id": "J-07",
+      "report_date": "2027-01-04",
+      "status": "PENDING",
+      "team": "FINANCE"
+    }
+  ],
+  "overall": {
+    "avg_complete_minutes": 40.0,
+    "complete": 3,
+    "complete_minutes": 120,
+    "failed": 1,
+    "jobs": 6,
+    "pending": 2
+  },
+  "report_date": "2027-01-04"
+}
